@@ -1,0 +1,85 @@
+export const birthdayConfig = {
+  recipientName: 'Ayuk Desmi',
+  recipientShortName: 'Yuk',
+  senderName: 'Egi',
+  signature: '- Egi',
+  dateEn: '08 December 2026',
+  dateId: '8 Desember 2026',
+  assets: {
+    photoPath: '/images/ayuk.jpg',
+    photoAlt: 'Foto Ayuk Desmi pada hari ulang tahunnya',
+    photoCaption: 'Ayuk Desmi, 08.12.2026',
+    musicPath: '/music/birthday.mp3',
+  },
+  audio: {
+    targetVolume: 0.3,
+    fadeInDurationMs: 2200,
+    loop: true,
+  },
+  animation: {
+    typewriterTitleSpeedMs: 58,
+    typewriterBodySpeedMs: 22,
+    typewriterQuoteSpeedMs: 32,
+    envelopeOpenDurationMs: 1650,
+  },
+  scene01: {
+    dateLabel: '08 December 2026',
+    heading: 'A Little Birthday Surprise',
+    subtitle: 'Ada sesuatu buat Ayuk Desmi hari ini.',
+    ctaLabel: 'Buka Surat',
+    envelopeAriaLabel: 'Buka amplop kejutan ulang tahun untuk Ayuk Desmi',
+    sealNote: 'Untuk Ayuk Desmi',
+  },
+  scene02: {
+    eyebrow: 'Today Is Your Special Day',
+    heading: 'Happy Birthday, Ayuk Desmi!',
+    openingParagraphs: [
+      'Selamat ulang tahun, Ayuk Desmi!',
+      'Semoga sehat selalu, panjang umur, dilancarkan rezekinya, dan dipermudah segala urusannya.',
+      'Semoga di usia yang baru ini semakin banyak hal baik yang datang, semakin banyak kesempatan yang terbuka, dan semakin dekat dengan semua hal yang ingin Ayuk Desmi capai.',
+    ],
+    skipTypewriterLabel: 'Tampilkan Semua',
+    nextButtonLabel: 'Lanjut',
+  },
+  scene03: {
+    eyebrow: 'Catatan Kecil dari Adik',
+    heading: 'A Little Reminder for You',
+    paragraphs: [
+      'Selamat ulang tahun, Ayuk Desmi! Semoga panjang umur, sehat selalu, murah rezeki, dilancarkan segala urusannya, dan dipermudah setiap langkahnya dalam mencapai apa pun yang diinginkan.',
+      'Semoga di usia yang baru ini semakin banyak hal baik yang datang, semakin banyak kesempatan yang terbuka, dan semakin banyak kebahagiaan yang didapatkan. Semoga semua doa, impian, harapan, dan cita-cita yang belum tercapai bisa terwujud satu per satu.',
+      'Tetap semangat dalam menjalani hari-hari ke depan. Jangan mudah menyerah dengan apa pun yang sedang diperjuangkan. Kalau ada sesuatu yang belum berhasil, tetap percaya bahwa setiap usaha dan proses pasti memiliki pelajaran dan waktunya masing-masing.',
+      'Semoga selalu diberikan kekuatan dalam menghadapi setiap masalah, kesabaran dalam menjalani setiap proses, dan kemudahan dalam melewati setiap kesulitan. Jangan takut untuk mencoba hal baru dan teruslah percaya dengan kemampuan diri sendiri.',
+      'Semoga semakin sukses, semakin bahagia, semakin lancar rezekinya, dan selalu dikelilingi oleh orang-orang baik. Semoga segala sesuatu yang sedang diusahakan saat ini mendapatkan hasil yang terbaik dan sesuai dengan apa yang diharapkan.',
+      'Jangan lupa untuk selalu menjaga kesehatan, menikmati setiap proses, dan bersyukur atas segala pencapaian, sekecil apa pun itu.',
+      'Semoga usia yang baru ini menjadi awal dari lebih banyak kebahagiaan, keberhasilan, pengalaman baru, dan pencapaian yang membanggakan.',
+      'Pokoknya, semoga tahun ini jauh lebih baik dari tahun-tahun sebelumnya. Tetap kuat, tetap semangat, terus berkembang, dan jangan berhenti mengejar apa yang ingin dicapai.',
+    ],
+    closingPrayer: 'Semoga semua hal baik selalu menyertai Ayuk Desmi. Aamiin.',
+    closingNote: 'Once again, Happy Birthday, Ayuk Desmi!',
+    motivationalQuote: 'Keep growing, keep going, and never stop believing in yourself.',
+    nextButtonLabel: 'One More Surprise',
+  },
+  scene04: {
+    heading: 'Make a Wish!',
+    subtitle: 'Sebelum lanjut menjalani usia yang baru, jangan lupa buat harapan.',
+    blowButtonLabel: 'Tiup Lilinnya',
+    afterHeading: 'May All Your Wishes Come True!',
+    afterMessage:
+      'Semoga semua yang sedang diperjuangkan mendapatkan hasil terbaik, dan semua yang diharapkan bisa segera tercapai.',
+    afterPrayer: 'Aamiin.',
+    nextButtonLabel: 'Pesan Terakhir',
+  },
+  scene05: {
+    heading: "Here's to a Better Year!",
+    paragraphs: [
+      'Usia baru, semangat baru, dan semoga semakin banyak pencapaian baru.',
+      'Tetap kuat, tetap semangat, dan jangan berhenti mengejar apa yang ingin dicapai.',
+      'Semoga tahun ini membawa lebih banyak kebahagiaan, kesempatan, dan kesuksesan.',
+    ],
+    closingGreeting: 'Happy Birthday, Ayuk Desmi!',
+    smallQuote: 'Keep growing, keep going, and enjoy your journey.',
+    replayButtonLabel: 'Buka Ulang Kejutan',
+  },
+} as const
+
+export type SceneId = 1 | 2 | 3 | 4 | 5

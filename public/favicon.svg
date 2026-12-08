@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#FFF9F0" />
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="#C6AA83" stroke-width="1.5" />
+  <!-- Cake base -->
+  <rect x="16" y="35" width="32" height="16" rx="4" fill="#F5DCE0" stroke="#59464A" stroke-width="2" />
+  <!-- Frosting wave -->
+  <path
+    d="M16 40C19.2 40 19.2 43 22.4 43C25.6 43 25.6 40 28.8 40C32 40 32 43 35.2 43C38.4 43 38.4 40 41.6 40C44.8 40 44.8 43 48 43V37C48 35.9 47.1 35 46 35H18C16.9 35 16 35.9 16 37V40Z"
+    fill="#D9A6AD"
+  />
+  <!-- Candle -->
+  <rect x="29.5" y="21" width="5" height="14" rx="2" fill="#FFF9F0" stroke="#59464A" stroke-width="1.8" />
+  <!-- Flame -->
+  <path
+    d="M32 10C32 10 36.2 14.3 36.2 17.1C36.2 19.3 34.3 20.8 32 20.8C29.7 20.8 27.8 19.3 27.8 17.1C27.8 14.3 32 10 32 10Z"
+    fill="#C6AA83"
+    stroke="#59464A"
+    stroke-width="1.2"
+  />
+  <!-- Small floral dot accents -->
+  <circle cx="24" cy="47" r="1.4" fill="#8E5A63" />
+  <circle cx="32" cy="47" r="1.4" fill="#8E5A63" />
+  <circle cx="40" cy="47" r="1.4" fill="#8E5A63" />
+</svg>

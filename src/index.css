@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: "Dancing Script", cursive;
+
+  --color-cream: #FFF9F0;
+  --color-paper: #FAF2E8;
+  --color-blush: #F5DCE0;
+  --color-dusty-rose: #D9A6AD;
+  --color-rose-deep: #8E5A63;
+  --color-soft-gold: #C6AA83;
+  --color-gold-deep: #856540;
+  --color-warm-brown: #59464A;
+  --color-brown-muted: #73555A;
+}
+
+@layer base {
+  html {
+    background-color: #FFF9F0;
+    color: #59464A;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #FFF9F0;
+    color: #59464A;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(142, 90, 99, 0.14);
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2.5px solid #59464A;
+    outline-offset: 3px;
+  }
+}
+
+/* Full viewport height utility with dynamic viewport fallback */
+.min-h-screen-dvh {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Subtle warm stationery grain texture */
+.paper-surface {
+  background-color: #FFF9F0;
+  background-image:
+    radial-gradient(rgba(198, 170, 131, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 220, 224, 0.28) 0%, rgba(255, 249, 240, 0.96) 52%, rgba(250, 242, 232, 0.92) 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+.letter-paper {
+  background-color: #FFFDF9;
+  background-image:
+    linear-gradient(180deg, rgba(198, 170, 131, 0.06) 0%, transparent 12%, transparent 88%, rgba(217, 166, 173, 0.08) 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(198, 170, 131, 0.11) 31px,
+      rgba(198, 170, 131, 0.11) 32px
+    );
+}
+
+/* Safe area padding helpers */
+.safe-top-right {
+  top: max(0.875rem, env(safe-area-inset-top));
+  right: max(0.875rem, env(safe-area-inset-right));
+}
+
+.safe-top-left {
+  top: max(0.875rem, env(safe-area-inset-top));
+  left: max(0.875rem, env(safe-area-inset-left));
+}
+
+.safe-bottom-pad {
+  padding-bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1.5rem));
+}
+
+/* 3D Envelope helpers */
+.envelope-scene {
+  perspective: 1100px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Typewriter blinking cursor */
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.14em;
+  background-color: #8E5A63;
+  animation: cursor-blink 0.9s steps(1) infinite;
+}
+
+/* Ambient petal drift */
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 28px), 104vh, 0) rotate(var(--spin, 190deg));
+    opacity: 0;
+  }
+}
+
+.ambient-petal {
+  animation: petal-drift var(--duration, 15s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Ambient butterfly gentle flight */
+@keyframes butterfly-glide {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  25% {
+    transform: translate3d(18px, -16px, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(32px, -4px, 0) rotate(-2deg);
+  }
+  75% {
+    transform: translate3d(12px, 12px, 0) rotate(4deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+}
+
+@keyframes wing-flutter {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.55);
+  }
+}
+
+.ambient-butterfly {
+  animation: butterfly-glide var(--duration, 11s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+.butterfly-wings {
+  transform-origin: center;
+  animation: wing-flutter 0.85s ease-in-out infinite;
+}
+
+/* Subtle star twinkle */
+@keyframes twinkle-soft {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+.ambient-twinkle {
+  animation: twinkle-soft var(--duration, 4.2s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Realistic candle flame flicker */
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: translateX(-50%) scale(1, 1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  25% {
+    transform: translateX(-50%) scale(0.94, 1.07) rotate(2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.04, 0.95) rotate(-1deg);
+    opacity: 0.92;
+  }
+  75% {
+    transform: translateX(-50%) scale(0.97, 1.05) rotate(1.5deg);
+    opacity: 0.98;
+  }
+}
+
+.candle-flame {
+  transform-origin: bottom center;
+  animation: flame-flicker 1.35s ease-in-out infinite;
+}
+
+/* Candle smoke wisp rising */
+@keyframes smoke-rise {
+  0% {
+    transform: translate3d(-50%, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(calc(-50% + var(--smoke-x, 10px)), -54px, 0) scale(1.9);
+    opacity: 0;
+  }
+}
+
+.candle-smoke {
+  animation: smoke-rise 2.4s ease-out var(--smoke-delay, 0s) forwards;
+}
+
+/* Motivational quote soft gold glow accent (single focal glow per R-13) */
+.quote-glow {
+  text-shadow: 0 0 18px rgba(198, 170, 131, 0.42);
+}
+
+/* Pause all decorative/ambient motion cleanly (R-39 pause control + prefers-reduced-motion) */
+[data-motion="paused"] .ambient-petal,
+[data-motion="paused"] .ambient-butterfly,
+[data-motion="paused"] .butterfly-wings,
+[data-motion="paused"] .ambient-twinkle,
+[data-motion="paused"] .candle-flame {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ambient-petal,
+  .ambient-butterfly,
+  .butterfly-wings,
+  .ambient-twinkle,
+  .candle-flame,
+  .typewriter-cursor {
+    animation: none !important;
+  }
+}
