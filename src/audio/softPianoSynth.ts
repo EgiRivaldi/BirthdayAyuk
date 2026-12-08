@@ -5,188 +5,154 @@ interface PianoNote {
   velocity: number
 }
 
-// Gentle F-major "Happy Birthday" arrangement (warm felt-piano register)
+// Gentle F-major "Happy Birthday" soft piano arrangement
 const TEMPO_BPM = 78
 const BEAT_SEC = 60 / TEMPO_BPM
-const TOTAL_BEATS = 26
+const TOTAL_BEATS = 27.5
+const SAMPLE_RATE = 22050
 
 const MELODY_AND_CHORDS: PianoNote[] = [
-  // Phrase 1: Happy Birthday to You (F major)
-  { freq: 261.63, startBeat: 0.0, durationBeats: 0.75, velocity: 0.55 }, // C4
-  { freq: 261.63, startBeat: 0.75, durationBeats: 0.35, velocity: 0.5 }, // C4
-  { freq: 293.66, startBeat: 1.1, durationBeats: 1.0, velocity: 0.68 }, // D4
-  { freq: 261.63, startBeat: 2.1, durationBeats: 1.0, velocity: 0.65 }, // C4
-  { freq: 349.23, startBeat: 3.1, durationBeats: 1.0, velocity: 0.72 }, // F4
-  { freq: 329.63, startBeat: 4.1, durationBeats: 2.0, velocity: 0.66 }, // E4
-  // Warm Fmaj7 -> C7 accompaniment
-  { freq: 174.61, startBeat: 1.1, durationBeats: 3.0, velocity: 0.28 }, // F3
-  { freq: 220.0, startBeat: 1.6, durationBeats: 2.4, velocity: 0.22 }, // A3
-  { freq: 130.81, startBeat: 4.1, durationBeats: 2.2, velocity: 0.28 }, // C3
-  { freq: 196.0, startBeat: 4.6, durationBeats: 1.8, velocity: 0.22 }, // G3
+  // Phrase 1: Happy Birthday to You (F major -> C7)
+  { freq: 261.63, startBeat: 0.2, durationBeats: 0.75, velocity: 0.72 }, // C4
+  { freq: 261.63, startBeat: 0.95, durationBeats: 0.35, velocity: 0.66 }, // C4
+  { freq: 293.66, startBeat: 1.3, durationBeats: 1.0, velocity: 0.85 }, // D4
+  { freq: 261.63, startBeat: 2.3, durationBeats: 1.0, velocity: 0.8 }, // C4
+  { freq: 349.23, startBeat: 3.3, durationBeats: 1.0, velocity: 0.9 }, // F4
+  { freq: 329.63, startBeat: 4.3, durationBeats: 2.0, velocity: 0.84 }, // E4
+  // Warm accompaniment
+  { freq: 174.61, startBeat: 1.3, durationBeats: 3.0, velocity: 0.38 }, // F3
+  { freq: 220.0, startBeat: 1.8, durationBeats: 2.4, velocity: 0.3 }, // A3
+  { freq: 130.81, startBeat: 4.3, durationBeats: 2.2, velocity: 0.38 }, // C3
+  { freq: 196.0, startBeat: 4.8, durationBeats: 1.8, velocity: 0.3 }, // G3
 
   // Phrase 2: Happy Birthday to You (C7 -> F)
-  { freq: 261.63, startBeat: 6.3, durationBeats: 0.75, velocity: 0.55 }, // C4
-  { freq: 261.63, startBeat: 7.05, durationBeats: 0.35, velocity: 0.5 }, // C4
-  { freq: 293.66, startBeat: 7.4, durationBeats: 1.0, velocity: 0.68 }, // D4
-  { freq: 261.63, startBeat: 8.4, durationBeats: 1.0, velocity: 0.65 }, // C4
-  { freq: 392.0, startBeat: 9.4, durationBeats: 1.0, velocity: 0.75 }, // G4
-  { freq: 349.23, startBeat: 10.4, durationBeats: 2.0, velocity: 0.68 }, // F4
+  { freq: 261.63, startBeat: 6.5, durationBeats: 0.75, velocity: 0.72 }, // C4
+  { freq: 261.63, startBeat: 7.25, durationBeats: 0.35, velocity: 0.66 }, // C4
+  { freq: 293.66, startBeat: 7.6, durationBeats: 1.0, velocity: 0.85 }, // D4
+  { freq: 261.63, startBeat: 8.6, durationBeats: 1.0, velocity: 0.8 }, // C4
+  { freq: 392.0, startBeat: 9.6, durationBeats: 1.0, velocity: 0.92 }, // G4
+  { freq: 349.23, startBeat: 10.6, durationBeats: 2.0, velocity: 0.86 }, // F4
   // Accompaniment
-  { freq: 130.81, startBeat: 7.4, durationBeats: 3.0, velocity: 0.28 }, // C3
-  { freq: 196.0, startBeat: 7.9, durationBeats: 2.4, velocity: 0.22 }, // G3
-  { freq: 174.61, startBeat: 10.4, durationBeats: 2.2, velocity: 0.28 }, // F3
-  { freq: 220.0, startBeat: 10.9, durationBeats: 1.8, velocity: 0.22 }, // A3
+  { freq: 130.81, startBeat: 7.6, durationBeats: 3.0, velocity: 0.38 }, // C3
+  { freq: 196.0, startBeat: 8.1, durationBeats: 2.4, velocity: 0.3 }, // G3
+  { freq: 174.61, startBeat: 10.6, durationBeats: 2.2, velocity: 0.38 }, // F3
+  { freq: 220.0, startBeat: 11.1, durationBeats: 1.8, velocity: 0.3 }, // A3
 
-  // Phrase 3: Happy Birthday dear Ayuk (F -> Bbmaj7)
-  { freq: 261.63, startBeat: 12.6, durationBeats: 0.75, velocity: 0.58 }, // C4
-  { freq: 261.63, startBeat: 13.35, durationBeats: 0.35, velocity: 0.52 }, // C4
-  { freq: 523.25, startBeat: 13.7, durationBeats: 1.0, velocity: 0.78 }, // C5
-  { freq: 440.0, startBeat: 14.7, durationBeats: 1.0, velocity: 0.72 }, // A4
-  { freq: 349.23, startBeat: 15.7, durationBeats: 1.0, velocity: 0.68 }, // F4
-  { freq: 329.63, startBeat: 16.7, durationBeats: 1.0, velocity: 0.64 }, // E4
-  { freq: 293.66, startBeat: 17.7, durationBeats: 1.6, velocity: 0.66 }, // D4
+  // Phrase 3: Happy Birthday dear Ayuk Desmi (F -> Bbmaj7)
+  { freq: 261.63, startBeat: 12.8, durationBeats: 0.75, velocity: 0.75 }, // C4
+  { freq: 261.63, startBeat: 13.55, durationBeats: 0.35, velocity: 0.68 }, // C4
+  { freq: 523.25, startBeat: 13.9, durationBeats: 1.0, velocity: 0.96 }, // C5
+  { freq: 440.0, startBeat: 14.9, durationBeats: 1.0, velocity: 0.88 }, // A4
+  { freq: 349.23, startBeat: 15.9, durationBeats: 1.0, velocity: 0.84 }, // F4
+  { freq: 329.63, startBeat: 16.9, durationBeats: 1.0, velocity: 0.8 }, // E4
+  { freq: 293.66, startBeat: 17.9, durationBeats: 1.6, velocity: 0.84 }, // D4
   // Accompaniment
-  { freq: 174.61, startBeat: 13.7, durationBeats: 2.8, velocity: 0.28 }, // F3
-  { freq: 220.0, startBeat: 14.2, durationBeats: 2.2, velocity: 0.22 }, // A3
-  { freq: 116.54, startBeat: 16.7, durationBeats: 2.8, velocity: 0.28 }, // Bb2
-  { freq: 174.61, startBeat: 17.2, durationBeats: 2.2, velocity: 0.22 }, // F3
+  { freq: 174.61, startBeat: 13.9, durationBeats: 2.8, velocity: 0.38 }, // F3
+  { freq: 220.0, startBeat: 14.4, durationBeats: 2.2, velocity: 0.3 }, // A3
+  { freq: 116.54, startBeat: 16.9, durationBeats: 2.8, velocity: 0.38 }, // Bb2
+  { freq: 174.61, startBeat: 17.4, durationBeats: 2.2, velocity: 0.3 }, // F3
 
   // Phrase 4: Happy Birthday to You (Bb -> F -> C7 -> F)
-  { freq: 466.16, startBeat: 19.5, durationBeats: 0.75, velocity: 0.66 }, // Bb4
-  { freq: 466.16, startBeat: 20.25, durationBeats: 0.35, velocity: 0.58 }, // Bb4
-  { freq: 440.0, startBeat: 20.6, durationBeats: 1.0, velocity: 0.72 }, // A4
-  { freq: 349.23, startBeat: 21.6, durationBeats: 1.0, velocity: 0.68 }, // F4
-  { freq: 392.0, startBeat: 22.6, durationBeats: 1.0, velocity: 0.7 }, // G4
-  { freq: 349.23, startBeat: 23.6, durationBeats: 2.2, velocity: 0.72 }, // F4
+  { freq: 466.16, startBeat: 19.7, durationBeats: 0.75, velocity: 0.84 }, // Bb4
+  { freq: 466.16, startBeat: 20.45, durationBeats: 0.35, velocity: 0.75 }, // Bb4
+  { freq: 440.0, startBeat: 20.8, durationBeats: 1.0, velocity: 0.88 }, // A4
+  { freq: 349.23, startBeat: 21.8, durationBeats: 1.0, velocity: 0.85 }, // F4
+  { freq: 392.0, startBeat: 22.8, durationBeats: 1.0, velocity: 0.86 }, // G4
+  { freq: 349.23, startBeat: 23.8, durationBeats: 2.6, velocity: 0.9 }, // F4
   // Final warm cadence
-  { freq: 174.61, startBeat: 20.6, durationBeats: 2.0, velocity: 0.28 }, // F3
-  { freq: 130.81, startBeat: 22.6, durationBeats: 1.0, velocity: 0.26 }, // C3
-  { freq: 174.61, startBeat: 23.6, durationBeats: 2.4, velocity: 0.3 }, // F3
-  { freq: 220.0, startBeat: 23.9, durationBeats: 2.1, velocity: 0.22 }, // A3
-  { freq: 261.63, startBeat: 24.2, durationBeats: 1.8, velocity: 0.2 }, // C4
+  { freq: 174.61, startBeat: 20.8, durationBeats: 2.0, velocity: 0.38 }, // F3
+  { freq: 130.81, startBeat: 22.8, durationBeats: 1.0, velocity: 0.35 }, // C3
+  { freq: 174.61, startBeat: 23.8, durationBeats: 2.8, velocity: 0.42 }, // F3
+  { freq: 220.0, startBeat: 24.1, durationBeats: 2.5, velocity: 0.32 }, // A3
+  { freq: 261.63, startBeat: 24.4, durationBeats: 2.2, velocity: 0.28 }, // C4
 ]
 
-export class SoftPianoSynth {
-  private ctx: AudioContext | null = null
-  private masterGain: GainNode | null = null
-  private loopTimer: number | null = null
-  private isPlaying = false
+let cachedWavUrl: string | null = null
 
-  private ensureContext(): AudioContext | null {
-    if (typeof window === 'undefined') return null
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-    if (!AudioCtx) return null
+/**
+ * Generates a warm, felt-piano "Happy Birthday" instrumental as a standard WAV Blob URL
+ * so it plays via native HTML5 <audio> (reliable on iOS Safari, Android Chrome, and WhatsApp WebView).
+ */
+export function getSoftPianoWavUrl(): string {
+  if (cachedWavUrl) return cachedWavUrl
 
-    if (!this.ctx) {
-      this.ctx = new AudioCtx()
-      this.masterGain = this.ctx.createGain()
-      this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime)
-      this.masterGain.connect(this.ctx.destination)
-    }
-    return this.ctx
-  }
+  const totalSamples = Math.floor(TOTAL_BEATS * BEAT_SEC * SAMPLE_RATE)
+  const mix = new Float32Array(totalSamples)
+  const twoPi = Math.PI * 2
 
-  private scheduleNote(ctx: AudioContext, dest: AudioNode, note: PianoNote, baseTime: number) {
-    const start = baseTime + note.startBeat * BEAT_SEC
-    const duration = Math.max(0.45, note.durationBeats * BEAT_SEC * 1.15)
+  for (const note of MELODY_AND_CHORDS) {
+    const startSample = Math.floor(note.startBeat * BEAT_SEC * SAMPLE_RATE)
+    const durSec = Math.max(0.55, note.durationBeats * BEAT_SEC * 1.35)
+    const lengthSamples = Math.min(totalSamples - startSample, Math.floor(durSec * SAMPLE_RATE))
+    const attackSec = 0.016
 
-    // Warm lowpass filter gives a felt-piano tone
-    const filter = ctx.createBiquadFilter()
-    filter.type = 'lowpass'
-    filter.frequency.setValueAtTime(1550, start)
-    filter.frequency.exponentialRampToValueAtTime(620, start + duration)
+    for (let i = 0; i < lengthSamples; i++) {
+      const t = i / SAMPLE_RATE
 
-    const noteGain = ctx.createGain()
-    const peak = note.velocity * 0.42
-    noteGain.gain.setValueAtTime(0.0001, start)
-    noteGain.gain.linearRampToValueAtTime(peak, start + 0.022)
-    noteGain.gain.exponentialRampToValueAtTime(peak * 0.36, start + duration * 0.45)
-    noteGain.gain.exponentialRampToValueAtTime(0.0001, start + duration)
+      // Soft hammer attack + natural piano decay
+      const attack = t < attackSec ? 0.5 * (1 - Math.cos((Math.PI * t) / attackSec)) : 1
+      const decay1 = Math.exp(-t * 2.1)
+      const decay2 = Math.exp(-t * 4.2)
+      const decay3 = Math.exp(-t * 6.5)
 
-    // Fundamental warm triangle wave
-    const osc1 = ctx.createOscillator()
-    osc1.type = 'triangle'
-    osc1.frequency.setValueAtTime(note.freq, start)
+      // Smooth fade at end of note to avoid any click
+      const remaining = durSec - t
+      const release = remaining < 0.06 ? Math.max(0, remaining / 0.06) : 1
 
-    // Soft overtone sine wave
-    const osc2 = ctx.createOscillator()
-    osc2.type = 'sine'
-    osc2.frequency.setValueAtTime(note.freq * 2, start)
-    const harmonicGain = ctx.createGain()
-    harmonicGain.gain.setValueAtTime(0.14, start)
+      const phase = twoPi * note.freq * t
+      const sample =
+        (Math.sin(phase) * decay1 +
+          0.26 * Math.sin(phase * 2) * decay2 +
+          0.07 * Math.sin(phase * 3) * decay3) *
+        attack *
+        release *
+        note.velocity
 
-    osc1.connect(filter)
-    osc2.connect(harmonicGain)
-    harmonicGain.connect(filter)
-    filter.connect(noteGain)
-    noteGain.connect(dest)
-
-    osc1.start(start)
-    osc2.start(start)
-    osc1.stop(start + duration + 0.05)
-    osc2.stop(start + duration + 0.05)
-  }
-
-  private schedulePhraseLoop() {
-    if (!this.ctx || !this.masterGain || !this.isPlaying) return
-    const now = this.ctx.currentTime + 0.06
-    for (const note of MELODY_AND_CHORDS) {
-      this.scheduleNote(this.ctx, this.masterGain, note, now)
-    }
-
-    const phraseMs = (TOTAL_BEATS + 1.6) * BEAT_SEC * 1000
-    this.loopTimer = window.setTimeout(() => {
-      this.schedulePhraseLoop()
-    }, phraseMs)
-  }
-
-  async start(targetVolume = 0.3): Promise<boolean> {
-    const ctx = this.ensureContext()
-    if (!ctx || !this.masterGain) return false
-
-    try {
-      if (ctx.state === 'suspended') {
-        await ctx.resume()
-      }
-    } catch {
-      return false
-    }
-
-    if (ctx.state !== 'running') {
-      return false
-    }
-
-    const now = ctx.currentTime
-    this.masterGain.gain.cancelScheduledValues(now)
-    this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now)
-    this.masterGain.gain.linearRampToValueAtTime(Math.min(0.45, targetVolume * 1.1), now + 1.8)
-
-    if (!this.isPlaying) {
-      this.isPlaying = true
-      this.schedulePhraseLoop()
-    }
-    return true
-  }
-
-  pause() {
-    if (this.loopTimer !== null) {
-      window.clearTimeout(this.loopTimer)
-      this.loopTimer = null
-    }
-    this.isPlaying = false
-    if (this.ctx && this.ctx.state === 'running') {
-      void this.ctx.suspend()
+      mix[startSample + i] += sample
     }
   }
 
-  dispose() {
-    this.pause()
-    if (this.ctx) {
-      void this.ctx.close()
-      this.ctx = null
-      this.masterGain = null
+  // Normalize cleanly to warm, clearly audible peak (0.82)
+  let peak = 0
+  for (let i = 0; i < totalSamples; i++) {
+    const abs = Math.abs(mix[i])
+    if (abs > peak) peak = abs
+  }
+  const scale = peak > 0 ? 0.82 / peak : 1
+
+  // Encode 16-bit mono PCM WAV
+  const dataSize = totalSamples * 2
+  const buffer = new ArrayBuffer(44 + dataSize)
+  const view = new DataView(buffer)
+
+  const writeStr = (offset: number, str: string) => {
+    for (let i = 0; i < str.length; i++) {
+      view.setUint8(offset + i, str.charCodeAt(i))
     }
   }
+
+  writeStr(0, 'RIFF')
+  view.setUint32(4, 36 + dataSize, true)
+  writeStr(8, 'WAVE')
+  writeStr(12, 'fmt ')
+  view.setUint32(16, 16, true) // PCM chunk size
+  view.setUint16(20, 1, true) // PCM format
+  view.setUint16(22, 1, true) // Mono
+  view.setUint32(24, SAMPLE_RATE, true)
+  view.setUint32(28, SAMPLE_RATE * 2, true)
+  view.setUint16(32, 2, true)
+  view.setUint16(34, 16, true)
+  writeStr(36, 'data')
+  view.setUint32(40, dataSize, true)
+
+  let offset = 44
+  for (let i = 0; i < totalSamples; i++) {
+    const clamped = Math.max(-1, Math.min(1, mix[i] * scale))
+    view.setInt16(offset, Math.round(clamped * 32767), true)
+    offset += 2
+  }
+
+  const blob = new Blob([buffer], { type: 'audio/wav' })
+  cachedWavUrl = URL.createObjectURL(blob)
+  return cachedWavUrl
 }

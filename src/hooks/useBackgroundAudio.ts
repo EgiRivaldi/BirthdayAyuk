@@ -1,15 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { SoftPianoSynth } from '../audio/softPianoSynth'
+import { getSoftPianoWavUrl } from '../audio/softPianoSynth'
 import { birthdayConfig } from '../config/birthday'
 
 export type AudioStatus = 'idle' | 'playing' | 'paused' | 'blocked'
 
 export function useBackgroundAudio() {
   const audioRef = useRef<HTMLAudioElement | null>(null)
-  const synthRef = useRef<SoftPianoSynth | null>(null)
   const fadeTimerRef = useRef<number | null>(null)
-  const mp3AvailableRef = useRef<boolean | null>(null)
-  const userPausedRef = useRef(false)
+  const isPlayingRef = useRef(false)
   const [status, setStatus] = useState<AudioStatus>('idle')
 
   const clearFade = useCallback(() => {
@@ -19,38 +17,26 @@ export function useBackgroundAudio() {
     }
   }, [])
 
-  const checkMp3Available = useCallback(async (): Promise<boolean> => {
-    if (mp3AvailableRef.current !== null) return mp3AvailableRef.current
-    try {
-      const response = await fetch(birthdayConfig.assets.musicPath, { method: 'HEAD' })
-      const contentType = response.headers.get('content-type') || ''
-      const isAudio = response.ok && (contentType.includes('audio') || contentType.includes('octet-stream'))
-      mp3AvailableRef.current = isAudio
-      return isAudio
-    } catch {
-      mp3AvailableRef.current = false
-      return false
-    }
-  }, [])
-
-  const fadeInMp3 = useCallback(
+  const fadeInAudio = useCallback(
     (audio: HTMLAudioElement) => {
       clearFade()
-      const target = birthdayConfig.audio.targetVolume
-      const duration = birthdayConfig.audio.fadeInDurationMs
-      const stepMs = 80
+      // Clearly audible warm volume (0.55 for generated piano, or config volume)
+      const target = Math.max(0.55, birthdayConfig.audio.targetVolume)
+      const duration = 1400
+      const stepMs = 70
       const steps = Math.max(1, Math.floor(duration / stepMs))
       let currentStep = 0
 
       try {
-        audio.volume = 0.02
+        audio.volume = 0.08
       } catch {
+        // Mobile Safari ignores volume assignment; plays at system volume
         return
       }
 
       fadeTimerRef.current = window.setInterval(() => {
         currentStep += 1
-        const nextVol = Math.min(target, (target * currentStep) / steps)
+        const nextVol = Math.min(target, 0.08 + ((target - 0.08) * currentStep) / steps)
         try {
           audio.volume = nextVol
         } catch {
@@ -65,122 +51,101 @@ export function useBackgroundAudio() {
     [clearFade],
   )
 
-  const startSynth = useCallback(async () => {
-    if (!synthRef.current) {
-      synthRef.current = new SoftPianoSynth()
+  const ensureAudioElement = useCallback(() => {
+    if (!audioRef.current) {
+      const audio = new Audio(getSoftPianoWavUrl())
+      audio.loop = birthdayConfig.audio.loop
+      audio.preload = 'auto'
+      audio.setAttribute('playsinline', 'true')
+      audioRef.current = audio
     }
-    const ok = await synthRef.current.start(birthdayConfig.audio.targetVolume)
-    if (ok) {
-      setStatus('playing')
-      return true
-    }
-    setStatus('blocked')
-    return false
+    return audioRef.current
   }, [])
 
-  const startPlaybackSync = useCallback(() => {
-    if (userPausedRef.current) return
+  const tryPlaySync = useCallback(() => {
+    const audio = ensureAudioElement()
+    if (!audio.paused && isPlayingRef.current) return
 
-    if (mp3AvailableRef.current === true) {
-      if (!audioRef.current) {
-        const audio = new Audio(birthdayConfig.assets.musicPath)
-        audio.loop = birthdayConfig.audio.loop
-        audio.preload = 'auto'
-        audioRef.current = audio
-      }
-
-      const audio = audioRef.current
-      if (!audio.paused) {
-        setStatus('playing')
-        return
-      }
-
-      try {
-        audio.volume = 0.02
-      } catch {
-        // iOS Safari treats volume as read-only
-      }
-
-      const playPromise = audio.play()
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise
-          .then(() => {
-            setStatus('playing')
-            fadeInMp3(audio)
-          })
-          .catch(() => {
-            void startSynth()
-          })
-      } else {
-        setStatus('playing')
-        fadeInMp3(audio)
-      }
-      return
+    const playPromise = audio.play()
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          isPlayingRef.current = true
+          setStatus('playing')
+          fadeInAudio(audio)
+        })
+        .catch(() => {
+          isPlayingRef.current = false
+          setStatus('blocked')
+        })
+    } else {
+      isPlayingRef.current = true
+      setStatus('playing')
+      fadeInAudio(audio)
     }
+  }, [ensureAudioElement, fadeInAudio])
 
-    void startSynth()
-  }, [fadeInMp3, startSynth])
-
-  // Direct gesture entry point (synchronous call chain for iOS/Android)
   const startFromGesture = useCallback(() => {
-    userPausedRef.current = false
-    startPlaybackSync()
-  }, [startPlaybackSync])
+    tryPlaySync()
+  }, [tryPlaySync])
 
-  const toggle = useCallback(() => {
-    if (status === 'playing') {
-      userPausedRef.current = true
-      clearFade()
-      if (audioRef.current && !audioRef.current.paused) {
-        audioRef.current.pause()
-      }
-      synthRef.current?.pause()
-      setStatus('paused')
-      return
-    }
-
-    userPausedRef.current = false
-    startPlaybackSync()
-  }, [clearFade, startPlaybackSync, status])
-
-  // Check MP3 availability, attempt automatic playback on load, and unlock on first tap/click/key
   useEffect(() => {
     let active = true
+    const audio = ensureAudioElement()
 
-    const attemptAuto = async () => {
-      await checkMp3Available()
-      if (!active || userPausedRef.current) return
-      startPlaybackSync()
+    // Check if user placed a custom public/music/birthday.mp3; if so, swap source cleanly
+    fetch(birthdayConfig.assets.musicPath, { method: 'HEAD' })
+      .then((res) => {
+        if (!active) return
+        const ct = res.headers.get('content-type') || ''
+        if (res.ok && (ct.includes('audio') || ct.includes('octet-stream'))) {
+          const wasPlaying = !audio.paused
+          audio.src = birthdayConfig.assets.musicPath
+          audio.load()
+          if (wasPlaying) {
+            void audio.play().catch(() => {})
+          }
+        }
+      })
+      .catch(() => {
+        // Keep built-in soft piano WAV
+      })
+
+    // 1. Try immediate autoplay on load
+    tryPlaySync()
+
+    // 2. Keep gesture listeners active across click, touchend, pointerdown, keydown
+    //    until playback ACTUALLY starts (crucial for iOS Safari & mobile WhatsApp WebView)
+    const unlock = () => {
+      if (isPlayingRef.current) {
+        cleanupListeners()
+        return
+      }
+      tryPlaySync()
     }
 
-    void attemptAuto()
-
-    const handleFirstInteraction = () => {
-      if (userPausedRef.current) return
-      startPlaybackSync()
-      window.removeEventListener('pointerdown', handleFirstInteraction)
-      window.removeEventListener('keydown', handleFirstInteraction)
+    const cleanupListeners = () => {
+      window.removeEventListener('click', unlock, true)
+      window.removeEventListener('touchend', unlock, true)
+      window.removeEventListener('pointerdown', unlock, true)
+      window.removeEventListener('keydown', unlock, true)
     }
 
-    window.addEventListener('pointerdown', handleFirstInteraction, { passive: true })
-    window.addEventListener('keydown', handleFirstInteraction)
+    window.addEventListener('click', unlock, true)
+    window.addEventListener('touchend', unlock, true)
+    window.addEventListener('pointerdown', unlock, true)
+    window.addEventListener('keydown', unlock, true)
 
     return () => {
       active = false
-      window.removeEventListener('pointerdown', handleFirstInteraction)
-      window.removeEventListener('keydown', handleFirstInteraction)
+      cleanupListeners()
       clearFade()
-      if (audioRef.current) {
-        audioRef.current.pause()
-        audioRef.current.src = ''
-      }
-      synthRef.current?.dispose()
+      audio.pause()
     }
-  }, [checkMp3Available, clearFade, startPlaybackSync])
+  }, [clearFade, ensureAudioElement, tryPlaySync])
 
   return {
     status,
     startFromGesture,
-    toggle,
   }
 }
